@@ -2,14 +2,16 @@
 
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { Reason, Evidence } from '../types';
+import { Reason, Evidence, MainPoint } from '../types';
+import MainPointCard from '@/app/appeal/_components/MainPointCard';
 
 interface DetailAccordionProps {
   reasons: Reason[];
   evidences: Evidence[];
+  mainPoints?: MainPoint[];
 }
 
-export default function DetailAccordion({ reasons, evidences }: DetailAccordionProps) {
+export default function DetailAccordion({ reasons, evidences, mainPoints }: DetailAccordionProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -28,6 +30,11 @@ export default function DetailAccordion({ reasons, evidences }: DetailAccordionP
 
       {isOpen && (
         <div className="p-5 border-t border-gray-100 flex flex-col gap-8 bg-gray-50/50">
+          {/* 핵심 대응 포인트 (MainPoints) */}
+          {mainPoints && mainPoints.length > 0 && (
+            <MainPointCard points={mainPoints} title="핵심 쟁점" />
+          )}
+
           {/* 법리 검토 (Reasons) */}
           {reasons && reasons.length > 0 && (
             <div className="flex flex-col gap-4">
