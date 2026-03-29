@@ -34,7 +34,9 @@ export default function FileDownloadTab({ documentData }: FileDownloadTabProps) 
       const React = (await import('react')).default;
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const blob = await pdf(React.createElement(AppealClaimPdf, { data: documentData }) as any).toBlob();
+      const blob = await pdf(
+        React.createElement(AppealClaimPdf, { data: documentData }) as any,
+      ).toBlob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -56,7 +58,7 @@ export default function FileDownloadTab({ documentData }: FileDownloadTabProps) 
           <FileText className="w-6 h-6 text-indigo-600" />
         </div>
         <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-bold text-gray-900">서면 제출용 PDF 다운로드</h2>
+          <h2 className="text-xl font-bold text-gray-900">청구서 PDF 다운로드</h2>
           <p className="text-sm text-gray-500">
             인쇄하여 등기 우편으로 제출하거나 온라인 첨부파일로 활용하실 수 있습니다.
           </p>
