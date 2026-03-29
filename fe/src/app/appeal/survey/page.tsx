@@ -388,7 +388,7 @@ export default function AppealSurveyPage() {
         throw new Error(result?.message || '설문 저장에 실패했습니다. 다시 시도해 주세요.');
       }
 
-      router.push('/appeal/documents');
+      router.push(`/appeal/${caseNo}/documents`);
     } catch (error) {
       alert(error instanceof Error ? error.message : '설문 저장 중 문제가 발생했습니다.');
     } finally {
